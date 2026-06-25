@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+/* ============================================================
+   SPK Content Creator Media Kampus — Custom Professional Styles
+   ============================================================ */
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(9, 9, 11, 0.5);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(39, 39, 42, 0.8);
+  border-radius: 999px;
+  border: 1px solid rgba(63, 63, 70, 0.4);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(161, 161, 170, 0.25);
+}
+
+/* Base Body Style */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #09090b;
+  color: #fafafa;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Gold glow for rank 1 */
+@keyframes goldGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(234, 179, 8, 0.15);
+    border-color: rgba(234, 179, 8, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(234, 179, 8, 0.35);
+    border-color: rgba(234, 179, 8, 0.5);
+  }
+}
+
+.animate-gold-glow {
+  animation: goldGlow 3s ease-in-out infinite;
+}
+
+/* Clean Input/Select styles */
+input[type="number"],
+input[type="text"],
+select {
+  background-color: rgba(18, 18, 20, 0.65);
+  border: 1px solid rgba(63, 63, 70, 0.5);
+  border-radius: 0.75rem; /* rounded-xl */
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="number"]:focus,
+input[type="text"]:focus,
+select:focus {
+  outline: none;
+  border-color: var(--color-cyan-500) !important;
+  box-shadow: 0 0 0 3px var(--color-cyan-focus, rgba(6, 182, 212, 0.15)) !important;
+  background-color: rgba(18, 18, 20, 0.9);
+}
+
+/* Tactile Active feedback */
+.btn-tactile {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-tactile:active {
+  transform: scale(0.97);
+}
+
+/* Recharts Tooltip Styling */
+.recharts-tooltip-wrapper {
+  z-index: 100 !important;
+}
+
+.custom-recharts-tooltip {
+  background-color: rgba(9, 9, 11, 0.95);
+  border: 1px solid rgba(63, 63, 70, 0.4);
+  backdrop-filter: blur(12px);
+  padding: 12px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px -10px rgba(0,0,0,0.7);
+}
+
+/* Print Overrides */
+@media print {
+  aside, button, .no-print, nav {
+    display: none !important;
+  }
+  
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    margin-left: 0 !important;
+  }
+}
+
+/* Theme Overrides for Cyan utilities (Emerald, Purple, Rose) */
+body {
+  --color-cyan-focus: rgba(6, 182, 212, 0.15);
+}
+
+body.theme-emerald {
+  --color-cyan-focus: rgba(16, 185, 129, 0.15);
+  --color-cyan-50: #ecfdf5;
+  --color-cyan-100: #d1fae5;
+  --color-cyan-200: #a7f3d0;
+  --color-cyan-300: #6ee7b7;
+  --color-cyan-400: #34d399; /* emerald-400 */
+  --color-cyan-500: #10b981; /* emerald-500 */
+  --color-cyan-600: #059669; /* emerald-600 */
+  --color-cyan-700: #047857;
+  --color-cyan-800: #065f46; /* emerald-800 border */
+  --color-cyan-850: #064e3b;
+  --color-cyan-900: #064e3b;
+  --color-cyan-950: #022c22; /* emerald-950 bg */
+}
+
+body.theme-purple {
+  --color-cyan-focus: rgba(168, 85, 247, 0.15);
+  --color-cyan-50: #faf5ff;
+  --color-cyan-100: #f3e8ff;
+  --color-cyan-200: #e9d5ff;
+  --color-cyan-300: #d8b4fe;
+  --color-cyan-400: #c084fc; /* purple-400 */
+  --color-cyan-500: #a855f7; /* purple-500 */
+  --color-cyan-600: #9333ea; /* purple-600 */
+  --color-cyan-700: #7e22ce;
+  --color-cyan-800: #6b21a8; /* purple-800 border */
+  --color-cyan-850: #581c87;
+  --color-cyan-900: #581c87;
+  --color-cyan-950: #3b0764; /* purple-950 bg */
+}
+
+body.theme-rose {
+  --color-cyan-focus: rgba(244, 63, 94, 0.15);
+  --color-cyan-50: #fff1f2;
+  --color-cyan-100: #ffe4e6;
+  --color-cyan-200: #fecdd3;
+  --color-cyan-300: #fda4af;
+  --color-cyan-400: #fb7185; /* rose-400 */
+  --color-cyan-500: #f43f5e; /* rose-500 */
+  --color-cyan-600: #e11d48; /* rose-600 */
+  --color-cyan-700: #be123c;
+  --color-cyan-800: #9f1239; /* rose-800 border */
+  --color-cyan-850: #881337;
+  --color-cyan-900: #881337;
+  --color-cyan-950: #4c0519; /* rose-950 bg */
+}
+
+/* Custom theme overrides for custom components in CSS */
+input[type="number"]:focus,
+input[type="text"]:focus,
+select:focus {
+  border-color: var(--color-cyan-500) !important;
+  box-shadow: 0 0 0 3px var(--color-cyan-focus) !important;
+}
+
+.custom-recharts-tooltip {
+  border-color: var(--color-cyan-800) !important;
+}
+
